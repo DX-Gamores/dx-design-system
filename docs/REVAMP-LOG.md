@@ -9,12 +9,40 @@ The plan lives in the **DX Design System — Revamp & Improvement Plan** doc (Cl
 
 ## Where we left off
 
-- Phase: **3b · Theme builder — code complete on `revamp/phase-3b`** (see the 2026-11-23 · Phase 3b entry). With it, Phase 3 is done: Blocks (3a, PR #7) are merged and live.
-- **Gate G3:** the made-up pilot brand **Mangrove** passes all 27 contrast pairs in light, dark, light-hc and dark-hc (108/108) and installs as `@dx/theme-mangrove`. A real client brand can be added the same way (builder → "Add to the gallery").
-- CI's freshness check now covers `src/blocks/index.ts` (Gab edited `.github/workflows/ci.yml` on GitHub, commit `60da0c7`); everything the theme work generates is under `dist/` and `public/r/`, which it also checks.
-- Waiting on network permission: `ui.shadcn.com` and `*.vercel.app` (real CLI test from the AI session). `www.figma.com` is blocked for the AI session, so image refreshes run from Gab's Mac with a script.
-- Still open: DX custom icons Lucide lacks; custom domain; brand guide and logo; moving the 3 working pages to a "DX Workshop" Figma file; a "DX Blocks & Templates" Figma file; importing gallery brands into Figma (Phase 4).
-- Next up: Phase 4 · Figma and launch (code syntax on variables, variant cleanup, Blocks page in Figma, Project Starter, v4.0.0).
+- Phase: **4 · Figma and launch — A1–A4 done in Figma** (see the 2026-12-23 · Phase 4 entry). Branch `revamp/phase-4` holds the audit script, the audit report and the screen research; nothing on the site changed yet.
+- Figma also gained a **SCREENS** section (Layout & Spacing, Research & Heuristics, 37 screens × desktop / mobile web / iOS / Android) and a last-changed stamp on every page. It is Figma only until it is built on the site.
+- Next up: **B** remove Hover/Focus/Pressed variants (146 doc instances to turn into pictures first), **C** split files, **D** v4.0.0 (version bump, changelog, re-export with an exporter that reads `descriptionMarkdown`), gate **G4** (one live client project on v4).
+- Waiting on Gab: OK for the layout token proposals (form 640, reading 680, dialog 400/560/800, panel 400) and for a `Label/Eyebrow` text style; icon keywords; still open from before: custom domain, brand guide and logo, DX custom icons.
+
+---
+
+## 2026-12-22 → 23 · Phase 4 · A1–A4 in Figma, SCREENS section, release audit
+
+**Decisions (Gab):** remove Hover/Focus/Pressed variants safely (step B); descriptions get a 4-line summary on top of the spec; 6 blocks in the new Figma file now, the rest later; keep dx-design-system.vercel.app. New request: a web + mobile screen library, researched, with spacing standards and a large date stamp on every page — Figma only for now. Screens go in the main file; "mobile" means both mobile web and native apps; ~30 core screen types; per-page "last changed" stamps.
+
+**Figma (file `myYAMZWk4yKLQMWGBdJVJd`, named versions saved before and after each step)**
+
+| Step | Change |
+| --- | --- |
+| A1 | Web code syntax fixed on 24 variables (duration, easing, spring, font weight) to match the CSS names. All 567 variables have syntax + description. |
+| A2 | All 63 component descriptions rewritten with `descriptionMarkdown`: purpose · "Not for" · docs link · status, then `———`, then the original spec. **The exporter must read `descriptionMarkdown`** (the plain `description` getter returns HTML-escaped text). |
+| Stamps | `_Doc/Page Stamp` component; a stamp on all 72 content pages (date, time PHT, live status, what changed). |
+| SCREENS | 11 new pages: Layout & Spacing (breakpoints, tokens vs research, shell anatomy, spacing/forms/dialogs, iOS/Android frames, 8 `Screen Kit/*` chrome components), Research & Heuristics (36 cards, must-pass gate, source conflicts), and 9 family pages with 37 screens × 4 platforms. One `_Screen/*` body component per screen feeds mobile web, iOS and Android. No variables changed. |
+| A3 | Click interactions on 13 component sets (checkbox, radio, toggle, chip, tab, segmented item, accordion, select/combobox option, nav item, list item, calendar day, table sort) + AI Response streaming → complete and Stop → stopped. None targets Hover/Focus/Pressed (step B removes them). |
+| A4 | Release audit, 13 checks (3 new: state variants in use, prototype links, page stamps) — all pass after 3 fixes. Governance › Release health updated. |
+
+**Code (branch `revamp/phase-4`, on top of `main` a166466)**
+
+| Change | Files |
+| --- | --- |
+| Release audit script (read-only, runs through the Figma MCP) | `scripts/figma/release-audit.js` |
+| Audit report | `docs/audits/2026-12-23-release-audit.md` |
+| Research report behind the SCREENS section | `docs/research/web-and-mobile-screen-standards.md` |
+| Workflow: 13 checks, links to script and reports | `docs/WORKFLOW.md` |
+
+**Verified:** `npm run brands` (Mangrove 108/108), `node scripts/check-parity.mjs` (63/63, 11/11), `node --check` on the audit script; Figma screenshots of every new page.
+
+**Cleanup:** no tokens used; scratch scripts live in the AI session's workspace outside the repo; the cloud clone has no credentials, so Gab applies the patch and pushes. Left for Gab: delete `revamp/phase-3b` on GitHub if still there.
 
 ---
 
