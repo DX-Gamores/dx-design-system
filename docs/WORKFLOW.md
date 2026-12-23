@@ -6,7 +6,7 @@ The design lead holds the only paid Figma seat. Everyone else works from this re
  Design (1 seat)                    Repo (everyone)                   Apps
  ───────────────                    ───────────────                   ────
  Edit Figma ──► Release audit ──►   figma/*.raw.json refreshed  ──►   npm update / pull
- (components,    (10 checks,        npm run build:all                 tokens.css, specs,
+ (components,    (13 checks,        npm run build:all                 tokens.css, specs,
   tokens, docs)   all green)        PR: "Design system vX.Y.Z"        components follow
         ▲                                     │
         └──── Figma comments / GitHub issues ◄┘  (devs ask questions where the work is)
@@ -25,7 +25,7 @@ This repo replaces the "Can't" column. Token names, code snippets and component 
 ## Release steps (design lead)
 
 1. Make the change in Figma. Update the component description: it becomes the spec.
-2. Ask Claude to run the release audit (Governance page → Release health). Fix anything red.
+2. Ask Claude to run the release audit (Governance page → Release health; script: [`scripts/figma/release-audit.js`](../scripts/figma/release-audit.js), last report in [`docs/audits/`](audits/)). Fix anything red.
 3. Publish the library in Figma.
 4. Ask Claude to **re-export the code kit**. That refreshes the files in `figma/` (variables, components, icons, page outlines, `meta.json` with the new version and sync date), runs `npm run build:all`, and pushes to `main`.
 5. **CI does the rest** (GitHub Actions, `.github/workflows/ci.yml`):
